@@ -2,7 +2,6 @@ import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './AtmosphereSection.css';
-import { Button } from '../components/Button';
 import { useInViewLazyMount } from './three/useInViewLazyMount';
 import { canUseWebGL, prefersReducedMotion as getReducedMotion, isSmallScreen } from '../utils/webgl';
 
@@ -97,12 +96,14 @@ export const AtmosphereSection = () => {
           A harmonious sanctuary of raw elemental textures, warm candlelit amber, and modern Mediterranean hospitality. Where every evening unfolds into a lingering celebration of food, wine, and shared stories.
         </p>
         <div className="atmos-actions">
-          <Button onClick={() => {
-            const el = document.getElementById('visit');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-          }}>
+          <a
+            className="button-primary"
+            href="https://www.opentable.com/r/noema-chicago"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Explore Reservations
-          </Button>
+          </a>
         </div>
       </div>
     </section>

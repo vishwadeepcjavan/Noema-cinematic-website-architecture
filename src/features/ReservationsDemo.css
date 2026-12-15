@@ -92,35 +92,38 @@
   border-bottom-color: rgba(232, 227, 216, 0.7);
 }
 
-.reservation-demo-form {
+.reservation-demo-cta {
   padding-top: 2rem;
 }
 
-.reservation-demo-form-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.5rem;
-  margin-bottom: 1rem;
+.reservation-demo-cta-label {
+  margin: 0 0 0.65rem 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.18rem;
+  text-transform: uppercase;
+  color: #d2c8b4;
 }
 
-.reservation-demo-fake-input {
-  min-height: 48px;
-  border: 1px solid rgba(232, 227, 216, 0.18);
-  padding: 0.8rem 0.9rem;
-  color: #9f988a;
-  font-size: 0.92rem;
-  background: rgba(0, 0, 0, 0.12);
+.reservation-demo-cta-text {
+  margin: 0 0 1.5rem 0;
+  max-width: 560px;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #ece6d8;
 }
 
-.reservation-demo-submit {
-  margin-top: 0.75rem;
-  opacity: 0.7;
-  cursor: not-allowed;
+.reservation-demo-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
-.reservation-demo-submit:hover {
-  background-color: transparent;
-  color: var(--color-ivory);
+.reservation-demo-secure-note {
+  margin: 1rem 0 0 0;
+  font-size: 0.74rem;
+  line-height: 1.8;
+  color: #b7afa0;
 }
 
 .reservation-demo-footnote {
@@ -133,7 +136,7 @@
 
 .reservation-demo-back:focus-visible,
 .reservation-demo-link:focus-visible,
-.reservation-demo-submit:focus-visible {
+.reservation-demo-cta-button:focus-visible {
   outline: 2px solid #d1caad;
   outline-offset: 3px;
 }
@@ -145,8 +148,7 @@
   .reservation-demo-card {
     padding: 1.25rem;
   }
-  .reservation-demo-grid,
-  .reservation-demo-form-row {
+  .reservation-demo-grid {
     grid-template-columns: 1fr;
   }
 }

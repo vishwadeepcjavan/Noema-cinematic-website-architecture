@@ -81,7 +81,14 @@ export const Navigation = () => {
       </div>
 
       <div className="nav-actions">
-        <a className="button-primary nav-reserve-link" href="/reservations">Reserve</a>
+        <a
+          className="button-primary nav-reserve-link"
+          href="https://www.opentable.com/r/noema-chicago"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Reserve
+        </a>
         <button
           type="button"
           className={`nav-menu-toggle ${menuOpen ? 'is-open' : ''}`}
@@ -104,7 +111,13 @@ export const Navigation = () => {
             <a href="#atmosphere" className="nav-mobile-link" onClick={(e) => { e.preventDefault(); goTo('atmosphere'); }}>Atmosphere</a>
             <a href="#visit" className="nav-mobile-link" onClick={(e) => { e.preventDefault(); goTo('visit'); }}>Visit</a>
           </div>
-          <a className="button-primary nav-mobile-cta" href="/reservations" onClick={() => setMenuOpen(false)}>
+          <a
+            className="button-primary nav-mobile-cta"
+            href="https://www.opentable.com/r/noema-chicago"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMenuOpen(false)}
+          >
             Reserve a Table
           </a>
         </div>
