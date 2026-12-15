@@ -1,61 +1,51 @@
-<<<<<<< HEAD
 # NOEMA — Greek Gastrobar, Chicago
 
-A cinematic single-page site for NOEMA: a scroll-driven film, a photogrammetry platter, a
-3D restaurant interior, and a warm editorial closing — built with React, GSAP/ScrollTrigger,
-Lenis, and React Three Fiber.
+A cinematic single-page website for NOEMA, featuring scroll-driven storytelling, a photogrammetry food platter, a 3D restaurant interior, and an editorial closing experience.
 
-## Stack
+## Tech Stack
 
-- **React 19** + **Vite**
-- **GSAP / ScrollTrigger** for the pinned film and reveal timelines
-- **Lenis** for smooth scrolling (disabled automatically under `prefers-reduced-motion`)
-- **Three.js / React Three Fiber / drei** for the food platter and interior scenes
+- React 19 + Vite
+- GSAP + ScrollTrigger
+- Lenis Smooth Scrolling
+- Three.js
+- React Three Fiber + Drei
 
-## Scripts
+## Getting Started
 
 ```bash
 npm install
-npm run dev      # local dev server
-npm run build    # production build to dist/
-npm run preview  # serve the production build
+npm run dev
 ```
 
-## Structure
+## Production Build
 
-```
-src/
-  App.jsx                  preloader gate + section order
-  components/              Navigation, Hero, Preloader, Layout, Button
-  features/
-    CinematicFilm.*        5-scene pinned film (#experience)
-    FoodReveal.*           food story + 3D platter (#craft)
-    AtmosphereSection.*    interior scene (#atmosphere)
-    VisitSection.*         closing + footer (#visit)
-    three/                 R3F canvases, GLTF helpers, lazy-mount hook
-  hooks/useLenis.js        smooth scroll + ScrollTrigger sync
-  styles/global.css        palette, type tokens, buttons
-public/
-  assets/models/           GLB models (see attribution below)
+```bash
+npm run build
+npm run preview
 ```
 
-Section order is fixed: Hero → Experience (film) → Craft (food) → Atmosphere → Visit.
+## Website Sections
 
-## 3D assets
+1. Hero
+2. Experience — Cinematic Film
+3. Craft — Food Showcase
+4. Atmosphere — Restaurant Interior
+5. Visit — Reservations and Footer
 
-- `souvlaki_greek_platter.glb` — photogrammetry scan, **CC BY 4.0**.
-- `fine-dining-restaurant-interior.glb` — interior scene, **CC0 1.0** (Innerscene).
+## Project Structure
 
-The site never modifies the GLB files on disk; material tuning happens at runtime.
+- `src/components/` — Navigation, Hero, Preloader and Layout
+- `src/features/` — Cinematic sections and interactive experiences
+- `src/features/three/` — 3D scenes and rendering utilities
+- `src/hooks/` — Smooth scrolling
+- `src/styles/` — Global styles
+- `public/assets/models/` — 3D model assets
 
 ## Accessibility
 
-Motion respects `prefers-reduced-motion`: entrance timelines are skipped, Lenis falls back to
-native scrolling, and 3D interaction is disabled while fallback imagery remains available.
+The website respects `prefers-reduced-motion` and uses responsive fallbacks for resource-intensive 3D experiences.
 
-Heavy 3D is desktop-only: the food platter is skipped on small screens, when the browser reports
-`saveData`, or on slow connections, and the Atmosphere interior is skipped on small screens. Those
-sections keep their static photography.
-=======
-"# Noema-cinematic-website-architecture" 
->>>>>>> 14742bd4a3959832bff3119e945064385dedb82b
+## 3D Asset Attribution
+
+- Souvlaki Greek Platter — CC BY 4.0
+- Fine Dining Restaurant Interior — CC0 1.0 (Innerscene)
