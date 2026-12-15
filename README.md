@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NOEMA — Greek Gastrobar, Chicago
 
 A cinematic single-page site for NOEMA: a scroll-driven film, a photogrammetry platter, a
@@ -55,3 +56,6 @@ native scrolling, and 3D interaction is disabled while fallback imagery remains 
 Heavy 3D is desktop-only: the food platter is skipped on small screens, when the browser reports
 `saveData`, or on slow connections, and the Atmosphere interior is skipped on small screens. Those
 sections keep their static photography.
+=======
+"# Noema-cinematic-website-architecture" 
+>>>>>>> 14742bd4a3959832bff3119e945064385dedb82b
