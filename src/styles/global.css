@@ -1,0 +1,67 @@
+:root {
+  /* Cinematic Palette */
+  --color-black: #100e0b;
+  --color-burgundy: #2A0808;
+  --color-ivory: #E8E3D8;
+  --color-white: #FFFFFF;
+  
+  /* Spacing & Layout */
+  --spacing-base: 1rem;
+  
+  /* Typography */
+  --font-serif: 'Fraunces', 'Times New Roman', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+html, body {
+  background-color: var(--color-black);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  margin: 0;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.button-primary {
+  background-color: transparent;
+  color: var(--color-ivory);
+  border: 1px solid var(--color-ivory);
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  font-size: 0.8rem;
+}
+
+.button-primary:hover {
+  background-color: var(--color-ivory);
+  color: var(--color-black);
+}
+
+.button-primary:focus-visible,
+.nav-link:focus-visible,
+.nav-logo a:focus-visible {
+  outline: 2px solid #d1caad;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

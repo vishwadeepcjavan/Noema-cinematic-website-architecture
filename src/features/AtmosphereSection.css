@@ -1,0 +1,109 @@
+.atmosphere-section {
+  position: relative;
+  height: 90vh;
+  min-height: 600px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--color-ivory);
+  overflow: hidden;
+  background-color: var(--color-black);
+}
+
+.atmosphere-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.atmosphere-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2000&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+}
+
+.atmosphere-3d-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.atmosphere-3d-layer.is-ready {
+  opacity: 1;
+}
+
+.atmosphere-3d-layer canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.atmosphere-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 60% at 50% 50%, rgba(6, 5, 4, 0.18) 0%, rgba(6, 5, 4, 0.09) 55%, rgba(6, 5, 4, 0) 100%),
+    radial-gradient(ellipse at center, rgba(10, 8, 6, 0.03) 0%, rgba(5, 5, 5, 0.11) 62%, rgba(5, 5, 5, 0.28) 100%),
+    linear-gradient(180deg, rgba(5,5,5,0.05) 0%, rgba(5,5,5,0.01) 38%, rgba(5,5,5,0.09) 100%);
+  z-index: 2;
+}
+
+.atmos-content {
+  position: relative;
+  z-index: 10;
+  max-width: 700px;
+  padding: 0 5%;
+}
+
+.atmos-content .section-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.25rem;
+  color: #e0d6c2;
+  display: block;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.5);
+}
+
+.atmosphere-section h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+  line-height: 1.15;
+  text-wrap: balance;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.5);
+}
+
+.atmosphere-section p {
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  line-height: 1.7;
+  color: #ebe4d6;
+  margin-bottom: 2.5rem;
+  text-shadow: 0 1px 20px rgba(0, 0, 0, 0.48);
+}
+
+.atmos-actions {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .atmosphere-section {
+    min-height: 520px;
+    height: 78vh;
+  }
+  .atmos-content {
+    padding: 0 7%;
+  }
+}

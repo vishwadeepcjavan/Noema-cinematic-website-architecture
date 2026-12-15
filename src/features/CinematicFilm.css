@@ -1,0 +1,239 @@
+.cinematic-film {
+  height: 600vh;
+  position: relative;
+  background-color: #100e0b;
+}
+
+.pin-container {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #100e0b;
+}
+
+.film-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: clip-path, transform, opacity;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.cinematic-film .scene-bg {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  filter: saturate(0.96) contrast(1.04) brightness(1.05) sepia(0.07);
+  transform-origin: center center;
+}
+
+/* Phase 7 (F4): scene 3 is a cool/neutral kitchen frame. Warm it to match the
+   film's amber grade. Scene-scoped override only — the shared Phase 6.3 filter
+   above is untouched for scenes 1, 2 and 4. */
+.cinematic-film .scene-3 .scene-bg {
+  filter: saturate(1.02) contrast(1.05) brightness(1.04) sepia(0.16) hue-rotate(-6deg);
+}
+
+/* Phase 7 (F5): scene 5 uses the dim interior photo. Lift and warm it slightly
+   so it reads as the closing shot instead of a near-black frame. Scene-scoped
+   override; the shared filter above is preserved. */
+.cinematic-film .scene-5 .scene-bg {
+  filter: saturate(0.98) contrast(1.03) brightness(1.12) sepia(0.1);
+}
+
+/* Phase 7 (F11): the film re-uses the hero (scene 1), visit (scene 4) and
+   atmosphere (scene 5) photos. Different framing makes each appearance read as
+   a callback rather than a repeat. Crop/position only — no asset changes. */
+.cinematic-film .scene-1 .scene-bg {
+  background-position: center 38%;
+}
+
+.cinematic-film .scene-4 .scene-bg {
+  background-position: center 32%;
+}
+
+.cinematic-film .scene-5 .scene-bg {
+  background-position: center 62%;
+}
+
+.cinematic-film .scene-overlay {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at center, rgba(10,5,5,0.04) 0%, rgba(5,5,5,0.36) 100%),
+    linear-gradient(180deg, rgba(5,5,5,0.14) 0%, rgba(5,5,5,0.03) 40%, rgba(5,5,5,0.46) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cinematic-film .scene-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 180px rgba(0,0,0,0.52);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cinematic-film .scene-content {
+  position: relative;
+  z-index: 10;
+  color: var(--color-ivory);
+  text-align: center;
+  padding: 0 5%;
+  max-width: 1000px;
+}
+
+.cinematic-film .scene-meta {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.35rem;
+  color: #d5ccb8;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.cinematic-film .title-mask {
+  overflow: hidden;
+  padding: 0.2em 0;
+}
+
+.cinematic-film .scene-content h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 6.5vw, 6.5rem);
+  font-weight: 300;
+  letter-spacing: 0.12rem;
+  margin: 0;
+  line-height: 1.05;
+  color: #f2ede3;
+  text-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.cinematic-film .scene-subtitle {
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  letter-spacing: 0.08rem;
+  color: #e6dfcd;
+  margin-top: 1.8rem;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+
+.cinematic-film .film-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Phase 7 (F5): bottom exit gradient. Sits above the scenes but below the grain,
+   and fades in only while the closing scene is active, so the film dissolves
+   into #100e0b instead of ending on a flat band. Decorative layer only. */
+.cinematic-film .film-exit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24vh;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 14, 11, 0) 0%,
+    rgba(16, 14, 11, 0.5) 55%,
+    #100e0b 100%
+  );
+}
+
+.cinematic-film .film-exit.is-visible {
+  opacity: 1;
+}
+
+.cinematic-film .film-progress {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.cinematic-film .film-progress-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: rgba(232, 227, 216, 0.3);
+  transition: all 0.4s ease;
+}
+
+.cinematic-film .film-progress-dot.active {
+  background-color: var(--color-ivory);
+  transform: scale(1.5);
+  box-shadow: 0 0 10px rgba(232, 227, 216, 0.3);
+}
+
+@media (max-width: 768px) {
+  .cinematic-film .film-progress {
+    right: 1.5rem;
+    gap: 1rem;
+  }
+  .cinematic-film .scene-content h2 {
+    letter-spacing: 0.06rem;
+  }
+  .cinematic-film .scene-vignette {
+    box-shadow: inset 0 0 80px rgba(0,0,0,0.48);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-film {
+    height: auto !important;
+  }
+  .cinematic-film .pin-container {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .cinematic-film .film-scene {
+    position: relative !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    height: 72vh;
+    inset: auto !important;
+    transform: none !important;
+  }
+  .cinematic-film .scene-bg {
+    transform: none !important;
+  }
+  .cinematic-film .scene-content,
+  .cinematic-film .scene-meta,
+  .cinematic-film .scene-subtitle,
+  .cinematic-film .title-mask h2 {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .cinematic-film .film-progress {
+    display: none !important;
+  }
+  .cinematic-film .film-exit {
+    display: none !important;
+  }
+}

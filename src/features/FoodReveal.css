@@ -1,0 +1,175 @@
+.food-reveal-section {
+  padding: 12rem 10%;
+  background-color: var(--color-black);
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.food-reveal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+.section-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.25rem;
+  color: #d2c8b4;
+  display: block;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.food-reveal-text h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.1;
+  color: var(--color-ivory);
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+
+.food-reveal-text p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #ded7c6;
+}
+
+.food-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(232, 227, 216, 0.15);
+}
+
+.food-detail-item h4 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-ivory);
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+}
+
+.food-detail-item p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #c3bbaa;
+}
+
+.food-reveal-media {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.media-image-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-image: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1500&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 2.5rem;
+  box-sizing: border-box;
+  will-change: transform;
+}
+
+/* The dark studio backdrop sits above the fallback photo and fades in with the
+   model, so the image never disappears in a single hard frame. If the model
+   errors, this layer never becomes ready and the original photo remains. */
+.media-3d-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  background:
+    radial-gradient(120% 95% at 50% 26%, #382f22 0%, #211c14 52%, #120e0a 100%);
+}
+
+.media-3d-backdrop.is-ready {
+  opacity: 1;
+}
+
+.media-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5,5,5,0) 60%, rgba(5,5,5,0.44) 100%);
+  z-index: 2;
+}
+
+.media-3d-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  /* Promote and isolate the canvas so the parallaxed parent transform cannot
+     introduce repaint seams or half-pixel drift during the reveal. */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: opacity;
+}
+
+.media-3d-layer.is-ready {
+  opacity: 1;
+}
+
+.media-3d-layer canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.media-3d-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 4;
+  font-size: 0.62rem;
+  letter-spacing: 0.16rem;
+  color: #eae4d6;
+  border: 1px solid rgba(232, 227, 216, 0.34);
+  padding: 0.35rem 0.55rem;
+  background: rgba(5,5,5,0.30);
+  backdrop-filter: blur(4px);
+}
+
+.media-caption {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--color-ivory);
+  letter-spacing: 0.05rem;
+}
+
+@media (max-width: 900px) {
+  .food-reveal-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .food-reveal-section {
+    padding: 6rem 6%;
+  }
+  .food-reveal-media {
+    height: 56vw;
+    min-height: 320px;
+    max-height: 440px;
+  }
+  .food-details-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
