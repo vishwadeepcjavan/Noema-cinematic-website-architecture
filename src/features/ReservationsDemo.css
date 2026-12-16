@@ -152,3 +152,260 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Batch B: custom reservation form ---- */
+.res-notice {
+  margin-top: 1.5rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid rgba(232, 227, 216, 0.16);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: #ddd6c6;
+  background: rgba(255,255,255,0.03);
+}
+.res-notice-warning { border-color: rgba(210, 180, 120, 0.35); color: #eadfbe; }
+.res-notice-error { border-color: rgba(210, 120, 110, 0.4); color: #f0d4cf; background: rgba(120, 40, 35, 0.12); }
+
+.res-form { margin-top: 2rem; }
+.res-form-block {
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(232, 227, 216, 0.12);
+}
+.res-form-block:first-child { margin-top: 0; }
+.res-form-block-head { margin-bottom: 1.25rem; }
+.res-form-block-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #bfb7a5;
+}
+
+.res-booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.res-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.5rem;
+}
+.res-field { min-width: 0; }
+.res-field-full { grid-column: 1 / -1; }
+.res-field-label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16rem;
+  text-transform: uppercase;
+  color: #d2c8b4;
+  margin-bottom: 0.6rem;
+}
+.res-field-hint {
+  margin: -0.15rem 0 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: #b7afa0;
+}
+.res-optional { color: #9f988a; letter-spacing: 0.04rem; text-transform: none; }
+
+.res-input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgba(232, 227, 216, 0.2);
+  background: rgba(0, 0, 0, 0.16);
+  color: #ece6d8;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+.res-input::placeholder { color: #8f887b; }
+.res-input:hover { border-color: rgba(232, 227, 216, 0.38); }
+.res-input:focus {
+  border-color: rgba(232, 227, 216, 0.62);
+  background: rgba(0, 0, 0, 0.24);
+}
+.res-select { cursor: pointer; }
+.res-select option { background: #161411; color: #ece6d8; }
+.res-textarea { min-height: 120px; resize: vertical; line-height: 1.7; }
+
+.res-field-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #e7b9b2;
+}
+.res-field-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  min-height: 1.2rem;
+}
+.res-char-count {
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+  color: #9f988a;
+  white-space: nowrap;
+}
+
+/* Calendar */
+.res-calendar {
+  border: 1px solid rgba(232, 227, 216, 0.14);
+  background: rgba(0, 0, 0, 0.14);
+  padding: 1rem;
+}
+.res-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.res-calendar-month {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: #f2ede3;
+  letter-spacing: 0.02rem;
+}
+.res-calendar-nav {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(232, 227, 216, 0.2);
+  background: transparent;
+  color: #d2c8b4;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  transition: all 0.25s ease;
+}
+.res-calendar-nav:hover:not(:disabled) {
+  border-color: rgba(232, 227, 216, 0.5);
+  color: #f2ede3;
+}
+.res-calendar-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+.res-calendar-weekdays,
+.res-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+.res-calendar-weekdays { margin-bottom: 0.45rem; }
+.res-calendar-weekday {
+  text-align: center;
+  font-size: 0.64rem;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+  color: #9f988a;
+  padding: 0.25rem 0;
+}
+.res-calendar-cell {
+  min-height: 40px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #ddd6c6;
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.res-calendar-cell:hover:not(:disabled):not(.is-selected) {
+  border-color: rgba(232, 227, 216, 0.24);
+  background: rgba(232, 227, 216, 0.05);
+}
+.res-calendar-cell.is-today { border-color: rgba(232, 227, 216, 0.18); }
+.res-calendar-cell.is-selected {
+  background: #e8e3d8;
+  color: #100e0b;
+  border-color: #e8e3d8;
+}
+.res-calendar-cell.is-disabled,
+.res-calendar-cell:disabled {
+  color: #5f5a52;
+  cursor: not-allowed;
+}
+.res-calendar-cell.is-empty { cursor: default; }
+
+/* Slots */
+.res-slots-status {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: #cfc7b6;
+}
+.res-slots-status-error { color: #e7b9b2; }
+.res-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.res-slot {
+  min-height: 42px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(232, 227, 216, 0.22);
+  background: transparent;
+  color: #ddd6c6;
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.04rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.res-slot:hover { border-color: rgba(232, 227, 216, 0.55); color: #f2ede3; }
+.res-slot.is-selected {
+  background: #e8e3d8;
+  color: #100e0b;
+  border-color: #e8e3d8;
+}
+
+.res-submit-row {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(232, 227, 216, 0.12);
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem 1.5rem;
+  flex-wrap: wrap;
+}
+.res-submit { min-width: 220px; }
+.res-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+.res-submit-note { margin: 0.2rem 0 0; max-width: 420px; }
+
+/* Confirmation */
+.res-confirmation-ref {
+  padding-bottom: 1.5rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid rgba(232, 227, 216, 0.12);
+}
+.res-confirmation-ref-value {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.1;
+  color: #f6f2e9;
+  letter-spacing: 0.04rem;
+}
+.res-confirmation-grid { margin-top: 1.75rem; border-bottom: none; padding-bottom: 0; }
+.res-status-pill { text-transform: capitalize; }
+.res-inline-em { color: #f2ede3; }
+
+.res-calendar-nav:focus-visible,
+.res-calendar-cell:focus-visible,
+.res-slot:focus-visible,
+.res-input:focus-visible,
+.res-submit:focus-visible {
+  outline: 2px solid #d1caad;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .res-booking-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .res-fields-grid { grid-template-columns: 1fr; }
+  .res-submit { width: 100%; }
+}

@@ -9,15 +9,19 @@ import { FoodReveal } from './features/FoodReveal';
 import { AtmosphereSection } from './features/AtmosphereSection';
 import { VisitSection } from './features/VisitSection';
 import { ReservationsDemo } from './features/ReservationsDemo';
+import { AdminLogin } from './features/admin/AdminLogin';
+import { AdminDashboard } from './features/admin/AdminDashboard';
 import './styles/global.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   const [isLoaded, setIsLoaded] = useState(false);
-  const isReservationsDemo =
-    typeof window !== 'undefined' &&
-    window.location.pathname.replace(/\/+$/, '') === '/reservations';
+  const pathname =
+    typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/';
+  const isReservationsDemo = pathname === '/reservations';
+  const isAdminLogin = pathname === '/admin/login';
+  const isAdminDashboard = pathname === '/admin';
 
   useEffect(() => {
     if (import.meta.env.DEV) {
@@ -41,6 +45,14 @@ function App() {
 
   if (isReservationsDemo) {
     return <ReservationsDemo />;
+  }
+
+  if (isAdminLogin) {
+    return <AdminLogin />;
+  }
+
+  if (isAdminDashboard) {
+    return <AdminDashboard />;
   }
 
   return (

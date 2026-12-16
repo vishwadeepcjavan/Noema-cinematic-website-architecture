@@ -96,12 +96,7 @@ export const AtmosphereSection = () => {
           A harmonious sanctuary of raw elemental textures, warm candlelit amber, and modern Mediterranean hospitality. Where every evening unfolds into a lingering celebration of food, wine, and shared stories.
         </p>
         <div className="atmos-actions">
-          <a
-            className="button-primary"
-            href="https://www.opentable.com/r/noema-chicago"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className="button-primary" href="/reservations">
             Explore Reservations
           </a>
         </div>

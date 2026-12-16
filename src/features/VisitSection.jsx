@@ -68,16 +68,11 @@ export const VisitSection = () => {
             </div>
             <div className="visit-detail">
               <span className="visit-detail-label">Reservations</span>
-              <p>Reserve your table through OpenTable.</p>
+              <p>Reserve your table online in just a few moments.</p>
             </div>
           </div>
           <div className="visit-actions">
-            <a
-              className="button-primary visit-reserve-link"
-              href="https://www.opentable.com/r/noema-chicago"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a className="button-primary visit-reserve-link" href="/reservations">
               Reserve a Table
             </a>
             <button
@@ -89,7 +84,7 @@ export const VisitSection = () => {
             </button>
           </div>
           <p className="visit-demo-note">
-            Fictional demo details for concept presentation. Reservations are completed securely through OpenTable.
+            Fictional demo details for concept presentation. Reservations are confirmed after availability is verified.
           </p>
         </div>
         <div className="visit-image" aria-hidden="true">
