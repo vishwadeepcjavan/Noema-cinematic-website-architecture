@@ -16,30 +16,24 @@ export const CinematicFilm = () => {
   const sceneData = [
     { 
       num: '01',
-      title: "THE ORIGIN", 
-      subtitle: "Where fire, earth, and sea converge in timeless tradition.",
-      img: 'https://images.unsplash.com/photo-1544148103-0773bf10d330' 
-    },
-    { 
-      num: '02',
       title: "THE ELEMENTS", 
       subtitle: "Sun-drenched ingredients, gathered at their peak.",
       img: 'https://images.unsplash.com/photo-1606787366850-de6330128bfc' 
     },
     { 
-      num: '03',
+      num: '02',
       title: "THE CRAFT", 
       subtitle: "A delicate choreography of heat, patience, and instinct.",
       img: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d' 
     },
     { 
-      num: '04',
+      num: '03',
       title: "THE PLATE", 
       subtitle: "Artistry composed in texture, color, and aroma.",
       img: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0' 
     },
     { 
-      num: '05',
+      num: '04',
       title: "THE GATHERING", 
       subtitle: "Moments shared. Memories made. The soul of philoxenia.",
       img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4' 
@@ -83,7 +77,6 @@ export const CinematicFilm = () => {
         }
         const progress = containerRef.current?.querySelector('.film-progress');
         if (progress) progress.style.display = 'none';
-        return;
       }
 
       const totalScenes = sceneData.length;
@@ -104,110 +97,97 @@ export const CinematicFilm = () => {
               Math.floor(progress * totalScenes)
             );
             setActiveScene(index);
-          }
+          },
         }
       });
 
-      // Set initial states
+      // Set initial states for the four remaining scenes.
       slidesRef.current.forEach((slide, i) => {
-        if (i === 0) {
-          gsap.set(slide, { zIndex: 10, clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 });
-          gsap.set(contentRefs.current[i], { opacity: 1, y: 0 });
-          gsap.set(bgRefs.current[i], { scale: 1.18, xPercent: -2, yPercent: 1 });
-          // prepare title for a subtle reveal
-          const h2 = contentRefs.current[i].querySelector('.title-mask h2');
-          const meta = contentRefs.current[i].querySelector('.scene-meta');
-          const sub = contentRefs.current[i].querySelector('.scene-subtitle');
-          gsap.set(h2, { yPercent: 110 });
-          gsap.set([meta, sub], { opacity: 0, y: 20 });
-        } else {
-          gsap.set(slide, { zIndex: 10 + i, clipPath: 'inset(100% 0% 0% 0%)', opacity: 1 });
-          gsap.set(contentRefs.current[i], { opacity: 0, y: 60 });
-          // Alternate starting positions for camera drift variety
-          const xStart = i % 2 === 0 ? -3 : 3;
-          const yStart = i % 3 === 0 ? 2 : -1;
-          gsap.set(bgRefs.current[i], { scale: 1.22, xPercent: xStart, yPercent: yStart });
-        }
+        gsap.set(slide, { zIndex: 10 + i, clipPath: 'inset(100% 0% 0% 0%)', opacity: 1 });
+        gsap.set(contentRefs.current[i], { opacity: 0, y: 60 });
+        // Alternate starting positions for camera drift variety.
+        const xStart = i % 2 === 0 ? -3 : 3;
+        const yStart = i % 3 === 0 ? 2 : -1;
+        gsap.set(bgRefs.current[i], { scale: 1.22, xPercent: xStart, yPercent: yStart });
+        gsap.set(contentRefs.current[i].querySelector('.title-mask h2'), { yPercent: 110 });
+        gsap.set(
+          [
+            contentRefs.current[i].querySelector('.scene-meta'),
+            contentRefs.current[i].querySelector('.scene-subtitle'),
+          ],
+          { opacity: 0, y: 20 }
+        );
       });
+
+      // The film section enters the viewport one screen before its pinned
+      // timeline starts. Reveal scene 1 during that approach so the black pin
+      // container is never seen with every scene still clipped away.
+      const approachTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top bottom',
+          end: 'top top',
+          scrub: true,
+        },
+      });
+
+      approachTl.to(slidesRef.current[0], { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'none' }, 0);
+      approachTl.to(contentRefs.current[0], { opacity: 1, y: 0, duration: 1, ease: 'none' }, 0);
+      approachTl.to(contentRefs.current[0].querySelector('.scene-meta'), { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.2);
+      approachTl.to(contentRefs.current[0].querySelector('.title-mask h2'), { yPercent: 0, duration: 0.7, ease: 'power3.out' }, 0.25);
+      approachTl.to(contentRefs.current[0].querySelector('.scene-subtitle'), { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.4);
 
       // Timing map (absolute positions for reliable scrub choreography)
       const t = {
-        s1HoldEnd: 1.0,
-        s2Start: 1.2,
-        s2HoldEnd: 2.6,
-        s3Start: 2.8,
-        s3HoldEnd: 4.2,
-        s4Start: 4.4,
-        s4HoldEnd: 5.8,
-        s5Start: 6.0,
-        s5HoldEnd: 7.6,
-        end: 8.2,
+        s1Start: 0,
+        s2Start: 1.4,
+        s3Start: 3.0,
+        s4Start: 4.6,
       };
 
-      // Scene 1: Opening reveal + slow cinematic push-in, then graceful exit
-      tl.to(bgRefs.current[0], { scale: 1.08, xPercent: 0.5, yPercent: 0, duration: 0.8, ease: 'none' }, 0);
-      tl.to(contentRefs.current[0].querySelector('.scene-meta'), { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }, 0.05);
-      tl.to(contentRefs.current[0].querySelector('.title-mask h2'), { yPercent: 0, duration: 0.8, ease: 'power3.out' }, 0.1);
-      tl.to(contentRefs.current[0].querySelector('.scene-subtitle'), { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.35);
-      // hold with gentle drift
-      tl.to(bgRefs.current[0], { scale: 1.02, xPercent: 2.5, yPercent: -1.5, duration: 0.9, ease: 'none' }, 0.8);
+      // Scene 1: THE ELEMENTS — its reveal completes during the approach;
+      // the pinned timeline continues the camera move and graceful exit.
+      tl.to(bgRefs.current[0], { scale: 1.08, xPercent: 2.5, yPercent: -0.5, duration: 1.5, ease: 'none' }, t.s1Start);
+      tl.to(bgRefs.current[0], { scale: 1.02, xPercent: 4.5, yPercent: -1.5, duration: 1.0, ease: 'none' }, t.s1Start + 1.0);
 
       // Transition 1 -> 2
-      tl.to(contentRefs.current[0], { y: -50, opacity: 0, duration: 0.45, ease: 'power2.in' }, t.s2Start - 0.1);
-      tl.to(bgRefs.current[0], { scale: 1.0, xPercent: 4, yPercent: -2, duration: 1.0, ease: 'power1.inOut' }, t.s2Start);
+      tl.to(contentRefs.current[0], { y: -40, opacity: 0, duration: 0.45, ease: 'power2.in' }, t.s2Start - 0.1);
       tl.to(slidesRef.current[0], { opacity: 0.25, scale: 0.985, duration: 1.0, ease: 'power2.inOut' }, t.s2Start);
 
-      // Scene 2: curtain-up reveal + horizontal tracking (continuous shot feel)
-      tl.to(slidesRef.current[1], { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, ease: 'power3.inOut' }, t.s2Start);
-      tl.to(bgRefs.current[1], { scale: 1.08, xPercent: 2.5, yPercent: -0.5, duration: 1.5, ease: 'none' }, t.s2Start);
+      // Scene 2: THE CRAFT — side reveal + pull-out.
+      tl.fromTo(slidesRef.current[1], { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, ease: 'power3.inOut' }, t.s2Start);
+      tl.fromTo(bgRefs.current[1], { scale: 1.26, xPercent: -3, yPercent: 1 }, { scale: 1.08, xPercent: 1.5, yPercent: -0.5, duration: 1.5, ease: 'none' }, t.s2Start);
       tl.to(contentRefs.current[1], { opacity: 1, y: 0, duration: 0.1 }, t.s2Start);
       tl.fromTo(contentRefs.current[1].querySelector('.scene-meta'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, t.s2Start + 0.25);
       tl.fromTo(contentRefs.current[1].querySelector('.title-mask h2'), { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: 'power3.out' }, t.s2Start + 0.25);
       tl.fromTo(contentRefs.current[1].querySelector('.scene-subtitle'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, t.s2Start + 0.55);
-      // hold
-      tl.to(bgRefs.current[1], { scale: 1.02, xPercent: 4.5, yPercent: -1.5, duration: 1.0, ease: 'none' }, t.s2Start + 1.0);
+      tl.to(bgRefs.current[1], { scale: 1.0, xPercent: 3.5, yPercent: -2, duration: 1.1, ease: 'none' }, t.s2Start + 1.0);
 
       // Transition 2 -> 3
       tl.to(contentRefs.current[1], { y: -40, opacity: 0, duration: 0.45, ease: 'power2.in' }, t.s3Start - 0.1);
       tl.to(slidesRef.current[1], { opacity: 0.25, scale: 0.985, duration: 1.0, ease: 'power2.inOut' }, t.s3Start);
 
-      // Scene 3: side reveal + pull-out
-      tl.fromTo(slidesRef.current[2], { clipPath: 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, ease: 'power3.inOut' }, t.s3Start);
-      tl.fromTo(bgRefs.current[2], { scale: 1.26, xPercent: -3, yPercent: 1 }, { scale: 1.08, xPercent: 1.5, yPercent: -0.5, duration: 1.5, ease: 'none' }, t.s3Start);
+      // Scene 3: THE PLATE — horizontal reveal + slow push-in.
+      tl.fromTo(slidesRef.current[2], { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut' }, t.s3Start);
+      tl.fromTo(bgRefs.current[2], { scale: 1.1, xPercent: 2, yPercent: 1.5 }, { scale: 1.2, xPercent: -1.5, yPercent: -1, duration: 1.6, ease: 'none' }, t.s3Start);
       tl.to(contentRefs.current[2], { opacity: 1, y: 0, duration: 0.1 }, t.s3Start);
-      tl.fromTo(contentRefs.current[2].querySelector('.scene-meta'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, t.s3Start + 0.25);
-      tl.fromTo(contentRefs.current[2].querySelector('.title-mask h2'), { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: 'power3.out' }, t.s3Start + 0.25);
-      tl.fromTo(contentRefs.current[2].querySelector('.scene-subtitle'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, t.s3Start + 0.55);
-      // hold (pull-out continues)
-      tl.to(bgRefs.current[2], { scale: 1.0, xPercent: 3.5, yPercent: -2, duration: 1.1, ease: 'none' }, t.s3Start + 1.0);
+      tl.fromTo(contentRefs.current[2].querySelector('.scene-meta'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, t.s3Start + 0.3);
+      tl.fromTo(contentRefs.current[2].querySelector('.title-mask h2'), { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: 'power3.out' }, t.s3Start + 0.3);
+      tl.fromTo(contentRefs.current[2].querySelector('.scene-subtitle'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, t.s3Start + 0.6);
+      tl.to(bgRefs.current[2], { scale: 1.26, xPercent: -3.5, yPercent: -2, duration: 1.0, ease: 'none' }, t.s3Start + 1.0);
 
       // Transition 3 -> 4
       tl.to(contentRefs.current[2], { y: -40, opacity: 0, duration: 0.45, ease: 'power2.in' }, t.s4Start - 0.1);
-      tl.to(slidesRef.current[2], { opacity: 0.25, scale: 0.985, duration: 1.0, ease: 'power2.inOut' }, t.s4Start);
+      tl.to(slidesRef.current[2], { opacity: 0.3, scale: 0.985, duration: 1.0, ease: 'power2.inOut' }, t.s4Start);
 
-      // Scene 4: horizontal reveal + slow push-in (lens wipe feel)
-      tl.fromTo(slidesRef.current[3], { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power3.inOut' }, t.s4Start);
-      tl.fromTo(bgRefs.current[3], { scale: 1.1, xPercent: 2, yPercent: 1.5 }, { scale: 1.2, xPercent: -1.5, yPercent: -1, duration: 1.6, ease: 'none' }, t.s4Start);
+      // Scene 4: THE GATHERING — soft rise reveal + settle.
+      tl.to(slidesRef.current[3], { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, ease: 'power2.inOut' }, t.s4Start);
+      tl.fromTo(bgRefs.current[3], { scale: 1.2, xPercent: -2, yPercent: 2 }, { scale: 1.06, xPercent: 0.5, yPercent: 0, duration: 1.8, ease: 'none' }, t.s4Start);
       tl.to(contentRefs.current[3], { opacity: 1, y: 0, duration: 0.1 }, t.s4Start);
       tl.fromTo(contentRefs.current[3].querySelector('.scene-meta'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, t.s4Start + 0.3);
-      tl.fromTo(contentRefs.current[3].querySelector('.title-mask h2'), { yPercent: 115 }, { yPercent: 0, duration: 0.85, ease: 'power3.out' }, t.s4Start + 0.3);
-      tl.fromTo(contentRefs.current[3].querySelector('.scene-subtitle'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, t.s4Start + 0.6);
-      // hold (push-in continues)
-      tl.to(bgRefs.current[3], { scale: 1.26, xPercent: -3.5, yPercent: -2, duration: 1.0, ease: 'none' }, t.s4Start + 1.0);
-
-      // Transition 4 -> 5
-      tl.to(contentRefs.current[3], { y: -40, opacity: 0, duration: 0.45, ease: 'power2.in' }, t.s5Start - 0.1);
-      tl.to(slidesRef.current[3], { opacity: 0.3, scale: 0.985, duration: 1.0, ease: 'power2.inOut' }, t.s5Start);
-
-      // Scene 5: soft rise reveal + settle
-      tl.to(slidesRef.current[4], { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, ease: 'power2.inOut' }, t.s5Start);
-      tl.fromTo(bgRefs.current[4], { scale: 1.2, xPercent: -2, yPercent: 2 }, { scale: 1.06, xPercent: 0.5, yPercent: 0, duration: 1.8, ease: 'none' }, t.s5Start);
-      tl.to(contentRefs.current[4], { opacity: 1, y: 0, duration: 0.1 }, t.s5Start);
-      tl.fromTo(contentRefs.current[4].querySelector('.scene-meta'), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, t.s5Start + 0.3);
-      tl.fromTo(contentRefs.current[4].querySelector('.title-mask h2'), { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: 'power3.out' }, t.s5Start + 0.3);
-      tl.fromTo(contentRefs.current[4].querySelector('.scene-subtitle'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, t.s5Start + 0.6);
-      // final hold
-      tl.to(bgRefs.current[4], { scale: 1.0, xPercent: 1.5, yPercent: -1, duration: 1.0, ease: 'none' }, t.s5Start + 1.1);
+      tl.fromTo(contentRefs.current[3].querySelector('.title-mask h2'), { yPercent: 115 }, { yPercent: 0, duration: 0.9, ease: 'power3.out' }, t.s4Start + 0.3);
+      tl.fromTo(contentRefs.current[3].querySelector('.scene-subtitle'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, t.s4Start + 0.6);
+      tl.to(bgRefs.current[3], { scale: 1.0, xPercent: 1.5, yPercent: -1, duration: 1.0, ease: 'none' }, t.s4Start + 1.1);
 
     }, containerRef);
 
@@ -222,7 +202,7 @@ export const CinematicFilm = () => {
         {/* Phase 7 (F5): decorative exit gradient — melts the closing scene into
             the page black so the film/food seam is not a hard edge. Purely
             visual; no timeline or layout participation. */}
-        <div className={`film-exit${activeScene === 4 ? ' is-visible' : ''}`} aria-hidden="true" />
+        <div className={`film-exit${activeScene === 3 ? ' is-visible' : ''}`} aria-hidden="true" />
 
         <div className="film-progress" aria-hidden="true">
           {sceneData.map((_, i) => (
@@ -239,10 +219,10 @@ export const CinematicFilm = () => {
             className={`film-scene scene-${i + 1}`} 
             ref={el => { slidesRef.current[i] = el; }}
           >
-            <div 
-              className="scene-bg" 
+            <div
+              className="scene-bg"
               ref={el => { bgRefs.current[i] = el; }}
-              style={{ backgroundImage: `url(${scene.img}?q=80&w=2000&auto=format&fit=crop)` }} 
+              style={{ backgroundImage: `url(${scene.img}?q=80&w=2000&auto=format&fit=crop)` }}
             />
             <div className="scene-overlay" />
             <div className="scene-vignette" />

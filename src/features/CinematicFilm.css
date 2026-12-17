@@ -1,5 +1,5 @@
 .cinematic-film {
-  height: 600vh;
+  height: 500vh;
   position: relative;
   background-color: #100e0b;
 }
@@ -35,33 +35,22 @@
   transform-origin: center center;
 }
 
-/* Phase 7 (F4): scene 3 is a cool/neutral kitchen frame. Warm it to match the
-   film's amber grade. Scene-scoped override only — the shared Phase 6.3 filter
-   above is untouched for scenes 1, 2 and 4. */
-.cinematic-film .scene-3 .scene-bg {
+/* THE CRAFT is a cool/neutral kitchen frame. Warm it to match the film's
+   amber grade without touching the shared filter on the other scenes. */
+.cinematic-film .scene-2 .scene-bg {
   filter: saturate(1.02) contrast(1.05) brightness(1.04) sepia(0.16) hue-rotate(-6deg);
 }
 
-/* Phase 7 (F5): scene 5 uses the dim interior photo. Lift and warm it slightly
-   so it reads as the closing shot instead of a near-black frame. Scene-scoped
-   override; the shared filter above is preserved. */
-.cinematic-film .scene-5 .scene-bg {
-  filter: saturate(0.98) contrast(1.03) brightness(1.12) sepia(0.1);
-}
-
-/* Phase 7 (F11): the film re-uses the hero (scene 1), visit (scene 4) and
-   atmosphere (scene 5) photos. Different framing makes each appearance read as
-   a callback rather than a repeat. Crop/position only — no asset changes. */
-.cinematic-film .scene-1 .scene-bg {
-  background-position: center 38%;
-}
-
+/* THE GATHERING uses the dim interior photo. Lift and warm it slightly so it
+   reads as the closing shot, with framing that differs from its first use. */
 .cinematic-film .scene-4 .scene-bg {
-  background-position: center 32%;
+  filter: saturate(0.98) contrast(1.03) brightness(1.12) sepia(0.1);
+  background-position: center 62%;
 }
 
-.cinematic-film .scene-5 .scene-bg {
-  background-position: center 62%;
+/* THE PLATE reuses the visit photo; different framing keeps it a callback. */
+.cinematic-film .scene-3 .scene-bg {
+  background-position: center 32%;
 }
 
 .cinematic-film .scene-overlay {

@@ -1,4 +1,4 @@
 .site-wrapper {
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
