@@ -183,6 +183,7 @@ export const Hero = () => {
       // scrub tween makes fast wheel/touch jumps settle into continuous frame
       // changes instead of hard cuts. "bottom bottom" ends when the sticky
       // stage reaches the end of its scrollable range.
+      const isTouchLike = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
       gsap.to(scrub, {
         progress: 1,
         ease: 'none',
@@ -191,7 +192,7 @@ export const Hero = () => {
           trigger: heroRef.current,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.5,
+          scrub: isTouchLike ? 0.8 : 0.5,
           onRefresh: queueSeek,
         },
       });
